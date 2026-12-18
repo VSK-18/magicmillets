@@ -26,11 +26,9 @@ npm run build
 
 All copy lives in `src/content/site.ts`.
 
-Brand photos are still served from the old site. To self-host them, copy the files into
-`public/images`, set `NEXT_PUBLIC_MEDIA_BASE=/images` (or change the default in
-`src/lib/media.ts`), and remove `images.unoptimized` from `next.config.ts`.
+Brand photos live in `public/images` and go through `media()` in `src/lib/media.ts`.
 
 The enquiry and contact forms open a pre-filled WhatsApp chat or email, so the site needs no
-server.
+mail server.
 
 Old `.php` addresses redirect to the new pages (see `next.config.ts`).

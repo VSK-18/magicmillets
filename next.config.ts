@@ -26,10 +26,6 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    // The brand photos are still served from the old site (see
-    // src/lib/media.ts). Once they live in public/images, remove
-    // `unoptimized` to turn the image optimizer back on.
-    unoptimized: true,
     qualities: [75, 85],
   },
   async redirects() {
