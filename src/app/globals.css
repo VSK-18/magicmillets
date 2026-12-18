@@ -26,6 +26,16 @@
 
   --animate-marquee: marquee 38s linear infinite;
   --animate-marquee-slow: marquee 70s linear infinite;
+  --animate-pack-progress: pack-progress 5.2s linear forwards;
+
+  @keyframes pack-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
 
   @keyframes marquee {
     from {

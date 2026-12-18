@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeroPacks } from "@/components/home/HeroPacks";
 import { SceneMount } from "@/components/three/SceneMount";
 import { FieldFallback, FieldSky } from "@/components/ui/FieldBackdrop";
 import { BhagarCard } from "@/components/ui/ProductCards";
@@ -68,41 +69,7 @@ function Hero() {
         </div>
 
         <div className="relative lg:col-span-6">
-          <SceneMount
-            scene="pour"
-            className="mx-auto aspect-square w-full max-w-[680px] [mask-image:linear-gradient(to_bottom,transparent,black_20%)] lg:aspect-[5/6]"
-            fallback={
-              <div className="flex size-full items-center justify-center">
-                <Image
-                  src={media("bhagar-plate.png")}
-                  alt="A plate of bhagar with tomato, paneer and basil"
-                  width={617}
-                  height={600}
-                  preload
-                  className="w-4/5 max-w-[480px] drop-shadow-[0_30px_40px_rgb(107_58_28/0.25)]"
-                />
-              </div>
-            }
-          />
-          <ul
-            aria-label="At a glance"
-            className="pointer-events-none absolute inset-0 text-[0.8rem] font-semibold text-ink sm:text-sm"
-          >
-            {[
-              { text: "Sortex cleaned", pos: "left-0 top-[18%] sm:left-[3%]" },
-              { text: "Organic cultivation", pos: "right-0 top-[30%] sm:right-[1%]" },
-              { text: "500g & 30kg packs", pos: "left-[2%] bottom-[8%] sm:left-[8%]" },
-            ].map((chip, i) => (
-              <li key={chip.text} className={`absolute ${chip.pos}`}>
-                <Reveal delay={0.9 + i * 0.15} y={10}>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/85 px-3.5 py-2 shadow-[0_10px_30px_-18px_rgb(43_26_18/0.5)] backdrop-blur">
-                    <span className="size-1.5 rounded-full bg-saffron" aria-hidden />
-                    {chip.text}
-                  </span>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          <HeroPacks />
         </div>
       </Container>
     </section>

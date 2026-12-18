@@ -6,12 +6,16 @@ import { usePrefersReducedMotion, useQualityTier, useWebGLSupport } from "@/lib/
 import type { SceneProps } from "./types";
 import type { SeedSlug } from "./seedPalettes";
 
-const GrainPour = dynamic(() => import("./GrainPour"), { ssr: false });
+const BrandPacks = dynamic(() => import("./BrandPacks"), { ssr: false });
 const MilletField = dynamic(() => import("./MilletField"), { ssr: false });
 const SeedTray = dynamic(() => import("./SeedTray"), { ssr: false });
 
 type SceneChoice =
-  | { scene: "pour" }
+  | {
+      scene: "packs";
+      /** Pack photos, one per brand. */ images: string[];
+      /** Index of the pack to show. */ brand: number;
+    }
   | { scene: "field"; /** Height the camera looks at: higher puts the horizon lower. */ lookAtY?: number }
   | { scene: "tray"; variety: SeedSlug };
 
@@ -79,7 +83,7 @@ export function SceneMount(props: Props) {
           aria-hidden
           className={`absolute inset-0 touch-pan-y transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}
         >
-          {props.scene === "pour" && <GrainPour {...sceneProps} />}
+          {props.scene === "packs" && <BrandPacks {...sceneProps} images={props.images} brand={props.brand} />}
           {props.scene === "field" && <MilletField {...sceneProps} lookAtY={props.lookAtY} />}
           {props.scene === "tray" && <SeedTray {...sceneProps} variety={props.variety} />}
         </div>

@@ -1,4 +1,4 @@
-// GLSL shared by the grain scenes (the pour and the seed tray).
+// GLSL shared by the grain scenes (the brand packs and the seed tray).
 
 export const grainColorGlsl = /* glsl */ `
 vec3 grainColor(vec3 a, vec3 b, vec3 c, vec4 s) {

@@ -6,7 +6,8 @@ Website for Magic Millets Pvt. Ltd., Nashik: manufacturer and supplier of premiu
 Built with Next.js 16 (App Router, every page prerendered as static), React 19, Tailwind CSS 4,
 and Three.js through React Three Fiber for the three hand-built scenes:
 
-- **Grain pour** on the home page: bhagar falling into a terracotta bowl.
+- **Brand packs** on the home page: the real 500g pouch, turning between the five bhagar brands
+  inside a swirl of grain.
 - **Millet field** on the home page and Why Millets: a field of seed heads moving in the wind.
 - **Seed tray** on Products: a woven tray whose heap changes with the selected millet seed.
 

@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame, type CanvasProps } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
-import { useRef, useState, type ReactNode } from "react";
+import { Suspense, useRef, useState, type ReactNode } from "react";
 import type { SceneProps } from "./types";
 
 function FirstFrame({ onReady }: { onReady: () => void }) {
@@ -36,8 +36,11 @@ export function SceneCanvas({ active, reduced, tier, onReady, camera, children }
       style={{ touchAction: "pan-y" }}
     >
       <PerformanceMonitor onDecline={() => setMaxDpr(1)} />
-      <FirstFrame onReady={onReady} />
-      {children}
+      {/* A scene that loads textures suspends here, so the fallback stays until they are drawn. */}
+      <Suspense fallback={null}>
+        {children}
+        <FirstFrame onReady={onReady} />
+      </Suspense>
     </Canvas>
   );
 }
